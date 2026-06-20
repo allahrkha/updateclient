@@ -1,0 +1,51 @@
+/* ═══════════════════════════════════════════════════════════
+   ALLAHRKHA — Cinematic Intro Scene
+   ═══════════════════════════════════════════════════════════ */
+
+.intro-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+/* Three.js canvas fills the viewport */
+.intro-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+/* Full-screen white flash overlay (opacity controlled by JS) */
+.intro-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Skip hint — bottom-center, fades in after 1s */
+.intro-skip {
+  position: absolute;
+  bottom: clamp(16px, 4vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(150, 255, 200, 0.55);
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(10px, 2vw, 13px);
+  letter-spacing: 0.35em;
+  pointer-events: none;
+  animation: introSkipFade 1.2s ease-out 1.5s both;
+  white-space: nowrap;
+}
+
+@keyframes introSkipFade {
+  from { opacity: 0; transform: translateX(-50%) translateY(8px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

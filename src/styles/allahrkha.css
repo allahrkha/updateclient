@@ -1,0 +1,158 @@
+/* ═══════════════════════════════════════════════════════════
+   ALLAHRKHA — Living Chameleon Logo
+   GPU-accelerated · Pure CSS · 60 FPS
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Keyframes ─────────────────────────────────────────────── */
+
+@keyframes letterFlow {
+  0%   { color: #43e97b; text-shadow: 0 0 12px #43e97b88, 0 0 30px #43e97b44; }
+  14%  { color: #00e5ff; text-shadow: 0 0 12px #00e5ff88, 0 0 30px #00e5ff44; }
+  28%  { color: #448aff; text-shadow: 0 0 12px #448aff88, 0 0 30px #448aff44; }
+  42%  { color: #bf4bff; text-shadow: 0 0 12px #bf4bff88, 0 0 30px #bf4bff44; }
+  56%  { color: #ff6d00; text-shadow: 0 0 12px #ff6d0088, 0 0 30px #ff6d0044; }
+  70%  { color: #ffd600; text-shadow: 0 0 12px #ffd60088, 0 0 30px #ffd60044; }
+  84%  { color: #ff4081; text-shadow: 0 0 12px #ff408188, 0 0 30px #ff408144; }
+  100% { color: #43e97b; text-shadow: 0 0 12px #43e97b88, 0 0 30px #43e97b44; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.35; transform: scale(1);    filter: blur(14px); }
+  50%       { opacity: 0.60; transform: scale(1.08); filter: blur(18px); }
+}
+
+@keyframes shimmerSweep {
+  0%   { left: -80%; opacity: 0; }
+  10%  { opacity: 0.7; }
+  60%  { opacity: 0.5; }
+  100% { left: 160%;  opacity: 0; }
+}
+
+@keyframes particleFly {
+  0%   { transform: rotate(var(--angle)) translateX(0)        scale(1);   opacity: 1; }
+  100% { transform: rotate(var(--angle)) translateX(var(--dist)) scale(0); opacity: 0; }
+}
+
+@keyframes tapPulse {
+  0%   { filter: brightness(1)   drop-shadow(0 0  6px currentColor); }
+  40%  { filter: brightness(1.8) drop-shadow(0 0 24px currentColor); }
+  100% { filter: brightness(1)   drop-shadow(0 0  6px currentColor); }
+}
+
+/* ── Wrapper ───────────────────────────────────────────────── */
+
+.allahrkha-wrap {
+  position: absolute;
+  top: clamp(10px, 3vw, 20px);
+  right: clamp(10px, 3vw, 20px);
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  /* isolate compositing layer */
+  will-change: transform;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  padding: 4px 8px;
+  border-radius: 8px;
+  overflow: visible;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.allahrkha-wrap:hover {
+  transform: translateZ(0) scale(1.10);
+}
+
+/* ── Ambient glow ──────────────────────────────────────────── */
+
+.allahrkha-glow {
+  position: absolute;
+  inset: -6px -10px;
+  border-radius: 12px;
+  background: conic-gradient(
+    from 0deg,
+    #43e97b, #00e5ff, #448aff, #bf4bff,
+    #ff6d00, #ffd600, #ff4081, #43e97b
+  );
+  animation: glowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+  will-change: opacity, transform, filter;
+}
+
+/* ── Text row ──────────────────────────────────────────────── */
+
+.allahrkha-text {
+  position: relative;
+  display: inline-flex;
+  gap: 0px;
+  font-family: 'Fredoka One', cursive;
+  font-size: clamp(12px, 3.2vw, 18px);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  z-index: 1;
+}
+
+/* ── Per-letter color flow ─────────────────────────────────── */
+
+.allahrkha-letter {
+  display: inline-block;
+  animation: letterFlow 3.5s linear infinite;
+  will-change: color, text-shadow;
+  /* each letter inherits its delay from inline style */
+}
+
+/* ── Shimmer sweep ─────────────────────────────────────────── */
+
+.allahrkha-shimmer {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 40%;
+  background: linear-gradient(
+    105deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.55) 50%,
+    transparent 70%
+  );
+  border-radius: 6px;
+  animation: shimmerSweep 4.5s ease-in-out infinite;
+  animation-delay: 1.2s;
+  pointer-events: none;
+  will-change: left, opacity;
+  z-index: 2;
+}
+
+/* ── Hover: glow boost ─────────────────────────────────────── */
+
+.allahrkha-wrap:hover .allahrkha-glow {
+  animation: glowPulse 1.2s ease-in-out infinite;
+  opacity: 0.85;
+}
+
+.allahrkha-wrap:hover .allahrkha-letter {
+  animation-duration: 1.8s;
+}
+
+/* ── Tap/touch pulse ───────────────────────────────────────── */
+
+.allahrkha-pulse .allahrkha-letter {
+  animation: tapPulse 0.55s ease-out forwards,
+             letterFlow 3.5s linear infinite;
+}
+
+/* ── Floating particles ────────────────────────────────────── */
+
+.allahrkha-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: currentColor;
+  /* rotate through spectrum */
+  background: conic-gradient(#43e97b, #00e5ff, #448aff, #bf4bff, #ff4081);
+  animation: particleFly 0.9s ease-out forwards;
+  will-change: transform, opacity;
+  z-index: 3;
+}
